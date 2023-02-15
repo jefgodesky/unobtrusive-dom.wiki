@@ -2,15 +2,24 @@ This function creates a new `HTMLElement` object in JavaScript.
 
 ## Parameters
 
-The `create` function requires an `options` object as a parameter. The object has the following properties:
-
-Property | Type | Required? | Notes
----|---|---|---
-`tag` | `string` | Yes | The `tag` property defines what kind of `HTMLElement` object will be returned. For example, if given `p`, you will receive an `HTMLParagraphElement` object.
-`attrs` | `object` | No | This object is a dictionary of the attributes that you would like the new `HTMLElement` object to have.
-`classes` | `string[]` | No | This array of strings sets the classes for the `HTMLElement` object.
-`children` | `NodeListOf<HTMLElement>` _or_ `HTMLElement[]` | No | You can pass a `NodeList` or an array of other `HTMLElement` objects to add children to the new `HTMLElement` object being created.
-`text` | `string` | No | If provided, this will be used as the `innerText` of the `HTMLElement` object. If you provide both `children` and `text`, the `children` will override the `text`.
+<dl>
+<dt><code>options</code></dt>
+<dd>
+The function takes an object as a parameter with the following properties:
+<dl>
+<dt><code>tag</code></dt>
+<dd>A string that defines what kind of <code>HTMLElement</code> object will be returned. For example, if given <code>p</code>, you will receive an <code>HTMLParagraphElement</code> object.</dd>
+<dt><code>attrs</code> (optional)</dt>
+<dd>An object that provides a dictionary of the attributes that you would like the new <code>HTMLElement</code> object to have.</dd>
+<dt><code>classes</code> (optional)</dt>
+<dd>An array of strings that become the classes of the new <code>HTMLElement</code> object.</dd>
+<dt><code>children</code> (optional)</dt>
+<dd>This property can be either a <code>NodeListOf&lt;HTMLElement&gt;</code> or an array of <code>HTMLElement</code> objects. It provides the children that should be appended to the new <code>HTMLElement</code> object created.</dd>
+<dt><code>text</code> (optional)</dt>
+<dd>If provided, this will be used as the text of the <code>HTMLElement</code> object. If you provide both <code>children</code> and <code>text</code> in your <code>options</code> object, the text will become the first text node child, followed by the child nodes you provide. If you want to control the order of text nodes and other children, create the text nodes with <code>document.createTextNode</code> and add them to the <code>NodeList</code> or array provided for <code>children</code>.</dd>
+</dl>
+</dd>
+</dl>
 
 ## Examples
 
@@ -38,6 +47,39 @@ const p = create({ tag: 'p', classes, text: 'Hello, world!' })
 
 // <body>
 //   <p class="example paragraph">Hello, world!</p>
+// </body>
+```
+
+### Creating an element with a mix of text nodes and other children
+
+```typescript
+import { create } from 'unobtrusive-dom'
+
+const children = [
+  document.createTextNode('This is both '),
+  create({ tag: 'strong', text: 'strong' }),
+  document.createTextNode(' and '),
+  create({ tag: 'em', text: 'emphasized' }),
+  document.createTextNode('.')
+]
+document.body.appendChild(create({ tag: 'p', children })
+
+// <body>
+//   <p>This is both <strong>strong</strong> and <em>emphasized</em>.</p>
+// </body>
+```
+
+While this illustrates some of the ways that you can use the `children` property, in cases like this, you may find this easier:
+
+```typescript
+import { create } from 'unobtrusive-dom'
+
+const p = create({ tag: 'p' })
+p.innerHTML = 'This is both <strong>strong</strong> and <em>emphasized</em>.'
+document.body.appendChild(p)
+
+// <body>
+//   <p>This is both <strong>strong</strong> and <em>emphasized</em>.</p>
 // </body>
 ```
 
