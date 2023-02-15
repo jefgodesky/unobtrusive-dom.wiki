@@ -18,7 +18,7 @@ In each of the examples below, let’s assume that you have a body like this:
   <div id="example1"></div>
   <div id="example2" class="foo"></div>
   <div id="example3" class="bar"></div>
-  <div id="example4" class="foo bar></div>
+  <div id="example4" class="foo bar"></div>
 </body>
 ```
 
