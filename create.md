@@ -1,8 +1,8 @@
-This method creates a new `HTMLElement` object in JavaScript.
+This function creates a new `HTMLElement` object in JavaScript.
 
 ## Parameters
 
-The `create` method requires an `options` object as a parameter. The object has the following properties:
+The `create` function requires an `options` object as a parameter. The object has the following properties:
 
 Property | Type | Required? | Notes
 ---|---|---|---
