@@ -6,7 +6,7 @@ This function returns `true` if an `HTMLElement` object has any of the classes g
 <dt><code>el</code></dt>
 <dd>This is the <code>HTMLElement</code> object being inspected.</dd>
 <dt><code>classes</code></dt>
-<dd>The class or classes you would like to check the <code>HTMLElement</code> object for.</dd>
+<dd>The class or classes you would like to check the <code>HTMLElement</code> object for. As of v0.2.4, this can include strings and/or `null` values. The `null` values are filtered out, but this allows you to use ternary operators in the same array where you define your classes for conditional classes, without extra filtering operations.</dd>
 </dl>
 
 ## Examples
