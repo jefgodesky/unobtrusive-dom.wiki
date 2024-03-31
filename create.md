@@ -12,7 +12,7 @@ The function takes an object as a parameter with the following properties:
 <dt><code>attrs</code> (optional)</dt>
 <dd>An object that provides a dictionary of the attributes that you would like the new <code>HTMLElement</code> object to have.</dd>
 <dt><code>classes</code> (optional)</dt>
-<dd>An array of strings that become the classes of the new <code>HTMLElement</code> object.</dd>
+<dd>An array of strings that become the classes of the new <code>HTMLElement</code> object. From v0.2.2 onwards, this array can include strings and/or `null` values. The `null` values are filtered out, but this allows you to use ternary operators in the same array where you define your classes for conditional classes, without extra filtering operations.</dd>
 <dt><code>children</code> (optional)</dt>
 <dd>This property can be either a <code>NodeListOf&lt;HTMLElement&gt;</code> or an array of <code>HTMLElement</code> objects. It provides the children that should be appended to the new <code>HTMLElement</code> object created.</dd>
 <dt><code>text</code> (optional)</dt>
